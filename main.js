@@ -5,3 +5,38 @@ const stage=document.querySelector('.cinematic main');if(stage){const reduce=mat
 
 // V6: honor the existing motion toggle for the animated artwork.
 const editorArt=document.querySelector(".editor-pro-scene img");if(editorArt){const syncEditorArt=()=>{const next=paused||matchMedia("(prefers-reduced-motion: reduce)").matches?"/assets/editor-pro.webp":"/assets/editor-pro.gif";if(editorArt.getAttribute("src")!==next)editorArt.setAttribute("src",next)};syncEditorArt();$("motion").addEventListener("click",syncEditorArt);matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",syncEditorArt)}
+
+// Keep desktop copy intact when the viewport changes.
+{
+  const mobile = matchMedia('(max-width:600px)');
+  const labels = {
+    'Next Studio':['Website Design','Diseño de sitios web'],
+    'Next Print NY':['Printing & Signs','Impresión y letreros'],
+    'Next Custom Shirts':['Custom T-Shirts','Camisetas personalizadas'],
+    'Next QR Barcode':['Free QR & Barcode Generator','Generador de QR y códigos de barras'],
+    'NextPrint Editor Pro':['Design for Print','Diseños para imprimir']
+  };
+  const changes = [];
+  function mobileText(node, text) {
+    const original = node.textContent;
+    changes.push(() => {node.textContent = mobile.matches ? text : original});
+  }
+  document.querySelectorAll('#cards .info').forEach(info => {
+    const label = labels[info.querySelector('h3').textContent.trim()];
+    if (label) mobileText(info.querySelector('p'), label[es ? 1 : 0]);
+  });
+  if ($('heading')) mobileText($('heading'), es ? 'Nuestros servicios' : 'Our services');
+  document.querySelectorAll('p[data-en*="plumbing"]').forEach(p => {
+    mobileText(p,p.textContent.replace('custom apparel, plumbing and maintenance','and custom apparel')
+      .replace('ropa personalizada, plomería y mantenimiento','y ropa personalizada'));
+  });
+  const plumbing = [...document.querySelectorAll('option')].find(o => o.textContent.includes('Next Pro Plumbing'));
+  if (plumbing) {
+    const marker = document.createComment('desktop service');
+    plumbing.before(marker);
+    changes.push(() => mobile.matches ? plumbing.remove() : marker.after(plumbing));
+  }
+  const updateMobile = () => changes.forEach(apply => apply());
+  mobile.addEventListener('change',updateMobile);
+  updateMobile();
+}

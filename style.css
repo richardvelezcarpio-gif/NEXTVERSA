@@ -7,3 +7,38 @@ nav{display:flex;flex-wrap:wrap;gap:18px}nav a,footer a,.contact a{color:#b7d1e5
 
 /* V6 editor card */
 .editor-pro-scene img{object-position:50% 50%}.editor-pro-card .scene{background:#081226}@media(max-width:600px){.cinematic .editor-pro-card:last-child{grid-column:auto;max-width:none}}
+
+.orbit-logo {display:contents}
+.orbit-lights {display:none}
+@keyframes orbit-trace {
+  from {stroke-dashoffset:4;opacity:0}
+  15%,80% {opacity:1}
+  to {stroke-dashoffset:-100;opacity:0}
+}
+@media (max-width:600px) {
+  .cinematic .hero {background:#020719}
+  .hero .cosmos, .hero-caption, body a[href*="nextproplumbing.com"] {display:none!important}
+  .hero .brand-scene {
+    width:100%;height:auto;aspect-ratio:941/1280;object-fit:contain;
+    mix-blend-mode:normal;transform:none;animation:none;
+    mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)
+  }
+  .orbit-lights {
+    display:block;position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;stroke:white;stroke-width:5;stroke-linecap:round;
+    stroke-dasharray:3 101;filter:drop-shadow(0 0 6px cyan) drop-shadow(0 0 12px #008cff)
+  }
+  .orbit-lights path {animation:orbit-trace 4s linear infinite}
+  .orbit-lights path:nth-child(2) {animation-delay:-2s;animation-duration:5s}
+  .orbit-lights path:nth-child(3) {animation-delay:-3s;animation-duration:6s}
+  .orbit-lights path:nth-child(4) {animation-delay:-1s}
+  #cards .info p {
+    font-size:clamp(16px,4.6vw,20px);font-weight:700;line-height:1.23;
+    color:white;text-align:center;text-wrap:balance;margin:9px 0 16px
+  }
+  #cards .info h3 {color:var(--accent);font-size:15px;line-height:1.25}
+  #cards .info span {font-size:13px;padding:8px}
+  .cinematic #cards .editor-pro-card:last-child {grid-column:1/-1;max-width:280px}
+  .cinematic #cards .scene {aspect-ratio:1.32}
+}
+@media (prefers-reduced-motion:reduce) {.orbit-lights {display:none}}
